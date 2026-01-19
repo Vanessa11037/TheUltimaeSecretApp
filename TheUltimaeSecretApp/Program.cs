@@ -6,21 +6,40 @@ namespace TheUltimaeSecretApp
     {
         static string[] userNames = { "Pelle", "Stina", "Ali" };
         static string[] userPasswords = { "1234", "abcd", "qwerty" };
-        //Utanför MAIN
-
-       // static void Main(string[] args)
-      //  {
-       //     int count = 0;
-       //     while(count < userNames.Length)
-        //    {
-          //      Console.WriteLine("Hell World!" + userNames[count]);
-         //   }
-          //  Console.WriteLine("Help World!");
+       
 
             static void Main(string[] args) 
             {
-                 AddUser();
-                 ShowUsers();
+            Console.WriteLine("Hej");
+            Thread.Sleep(5000);
+            bool runProgram = true;
+                 while  (runProgram)
+                 {
+                Console.WriteLine("Välj antingen 0 eller 1");
+
+
+
+                   if(int.TryParse(Console.ReadLine(), out int choice))
+                   {
+                    Console.WriteLine("En riktig siffra ", choice);   //Skapade loop och de ända som man kan stoppa den är att stänga av programmet.
+                   
+                    if (choice == 1)
+                    {
+                        Console.WriteLine("Du valde 1 men loopen är inte över");
+                    } 
+                    else if (choice == 0)
+                    {
+                        runProgram = false;
+                    }
+                    Console.WriteLine("Du lyckades ta dig ur loopen! Hejdå!");
+                   }
+                
+
+                   else
+                   {
+                    Console.WriteLine("Välj i menyn");
+                   }
+            }
             }
             static void AddUser()
             {
@@ -44,7 +63,7 @@ namespace TheUltimaeSecretApp
 
             Console.WriteLine();
             }
-
+        
             static void EndApplication()
             {
             Console.WriteLine("Hello from EndApplication");
