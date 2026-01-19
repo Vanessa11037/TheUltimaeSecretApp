@@ -15,29 +15,45 @@ namespace TheUltimaeSecretApp
             bool runProgram = true;
                  while  (runProgram)
                  {
-                Console.WriteLine("Välj antingen 0 eller 1");
-
-
+                 Console.WriteLine(
+                    "1. Logga in" +
+                    "2. Lägg till användare" +
+                    "3. Ändra lösenord" +
+                    "4. Visa användarlista" +
+                    "0. Avsluta");
 
                    if(int.TryParse(Console.ReadLine(), out int choice))
                    {
-                    Console.WriteLine("En riktig siffra ", choice);   //Skapade loop och de ända som man kan stoppa den är att stänga av programmet.
-                   
+
                     if (choice == 1)
                     {
-                        Console.WriteLine("Du valde 1 men loopen är inte över");
-                    } 
+                        LoggIn();
+                    }
                     else if (choice == 0)
                     {
+                        EndApplication();
                         runProgram = false;
                     }
-                    Console.WriteLine("Du lyckades ta dig ur loopen! Hejdå!");
-                   }
+                    else if (choice == 2)
+                    {
+                        AddUser();
+                    }
+                    else if (choice == 3)
+                    {
+                        ChangePassword();
+                    }
+                    else if (choice == 4) 
+                    {
+                        ShowUsers();
+                    }
+                    
+
+                 }
                 
 
                    else
                    {
-                    Console.WriteLine("Välj i menyn");
+                 
                    }
             }
             }
@@ -46,7 +62,12 @@ namespace TheUltimaeSecretApp
               
                 Console.WriteLine("Hello from AddUser()");
             }
-          
+
+
+                static void LoggIn()
+                {
+            Console.WriteLine("Hello from Log in");
+                }
             static void ChangePassword()
             {
             Console.WriteLine("Hello from ChangePassword");
@@ -59,9 +80,10 @@ namespace TheUltimaeSecretApp
             {
                 Console.WriteLine(userNames[i].ToUpper());
                 i++;
+                
             }
 
-            Console.WriteLine();
+            Console.WriteLine("Basically hello to ShowUsers,BAKA >w<");
             }
         
             static void EndApplication()
