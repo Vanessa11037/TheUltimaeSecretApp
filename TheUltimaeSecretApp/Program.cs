@@ -5,25 +5,22 @@ namespace TheUltimaeSecretApp
     internal class Program
     {
         static string[] userNames = { "Pelle", "Stina", "Ali" };
-        static string[] userPasswords = { "1234", "abcd", "qwerty" };
+        static string[] userPasswords = { "1234", "12345", "123456" };
        
 
             static void Main(string[] args) 
             {
-            Console.WriteLine("Hej");
-            Thread.Sleep(5000);
+            Console.WriteLine("Hej, välkommen till The ULTIMATE secret APP!");
+
+            Menu();
+
             bool runProgram = true;
                  while  (runProgram)
                  {
-                 Console.WriteLine(
-                    "1. Logga in" +
-                    "2. Lägg till användare" +
-                    "3. Ändra lösenord" +
-                    "4. Visa användarlista" +
-                    "0. Avsluta");
 
-                   if(int.TryParse(Console.ReadLine(), out int choice))
-                   {
+
+                if (int.TryParse(Console.ReadLine(), out int choice))
+                {
 
                     if (choice == 1)
                     {
@@ -42,35 +39,69 @@ namespace TheUltimaeSecretApp
                     {
                         ChangePassword();
                     }
-                    else if (choice == 4) 
+                    else if (choice == 4)
                     {
                         ShowUsers();
                     }
-                    
+                    else if (choice == 9)
+                    {
+                        Menu();
+                    }
 
-                 }
-                
+                }
 
-                   else
-                   {
-                 
-                   }
+                else
+                {
+
+                }
             }
             }
+        // TODO inte klar AddUser()
             static void AddUser()
             {
               
                 Console.WriteLine("Hello from AddUser()");
             }
 
+            static void LoggIn()
+            {
+                Console.WriteLine("Inloggning my G");
+                Console.Write("Namn: ");
+                string name = Console.ReadLine();
+                Console.Write("Lösenord: ");
+                string password = Console.ReadLine();
 
-                static void LoggIn()
+            int i = 0;
+            while (i < userNames.Length)
+            {
+                if (userNames[i] == name)
                 {
-            Console.WriteLine("Hello from Log in");
+                    if (userPasswords[i] == password)
+                    {
+                        Console.WriteLine("Är du " + name + " elle, Välkommen brorsan");
+                        break;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Felaktigt lösenord");
+                    }
+
                 }
+                i++;
+
+            }   
+
+            if(Array.IndexOf(userNames, name) == -1)
+            {
+             Console.WriteLine("Inget sådant användarnamn hittades i listan. För att lägga till en användare, välj i menyn.");
+            }
+           
+            Menu();
+            }
+        // TODO Inte klar ChangePassword()
             static void ChangePassword()
             {
-            Console.WriteLine("Hello from ChangePassword");
+                Console.WriteLine("Hello from ChangePassword");
             }
 
             static void ShowUsers()
@@ -83,13 +114,26 @@ namespace TheUltimaeSecretApp
                 
             }
 
-            Console.WriteLine("Basically hello to ShowUsers,BAKA >w<");
+                Console.WriteLine("Basically hello to ShowUsers,BAKA >w<");
             }
         
             static void EndApplication()
             {
-            Console.WriteLine("Hello from EndApplication");
+                Console.WriteLine("Hello from EndApplication");
             }
+
+            static void Menu()
+        {
+            Console.WriteLine(
+                    "\n" +
+                    "1. Logga in \n" +
+                    "2. Lägg till användare \n" +
+                    "3. Ändra lösenord \n" +
+                    "4. Visa användarlista \n" +
+                    "9. Visa menyn\n" +
+                    "0. Avsluta \n" +
+                    "\n" );
+        }
     }
     
 }
