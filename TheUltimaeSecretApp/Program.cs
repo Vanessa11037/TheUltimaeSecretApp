@@ -1,139 +1,240 @@
 ﻿using System.Net.Security;
 
-namespace TheUltimaeSecretApp
+using System;
+
+namespace SecretAppla
 {
     internal class Program
     {
-        static string[] userNames = { "Pelle", "Stina", "Ali" };
-        static string[] userPasswords = { "1234", "12345", "123456" };
-       
+        static string[] userNamesList = { "Pelle", "Stina", "Ali" };
+        static string[] userPasswordsList = { "1234", "12345", "123456" };
 
-            static void Main(string[] args) 
-            {
-            Console.WriteLine("Hej, välkommen till The ULTIMATE secret APP!");
-
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Välkommen");
             Menu();
 
-            bool runProgram = true;
-                 while  (runProgram)
-                 {
-
-
+            bool runRrogram = true;
+            while (runRrogram)
+            {
                 if (int.TryParse(Console.ReadLine(), out int choice))
                 {
-
                     if (choice == 1)
                     {
+                        Console.Clear();
+                        Console.WriteLine("Inloggningen \n");
                         LoggIn();
-                    }
-                    else if (choice == 0)
-                    {
-                        EndApplication();
-                        runProgram = false;
                     }
                     else if (choice == 2)
                     {
+                        Console.Clear();
+                        Console.WriteLine("Lägg till användare \n");
                         AddUser();
                     }
                     else if (choice == 3)
                     {
+                        Console.Clear();
+
                         ChangePassword();
                     }
                     else if (choice == 4)
                     {
+                        Console.Clear();
                         ShowUsers();
+                    }
+                    else if (choice == 5)
+                    {
+                        Console.Clear();
+                        DeleteUser();
                     }
                     else if (choice == 9)
                     {
                         Menu();
                     }
-
+                    else if (choice == 0)
+                    {
+                        runRrogram = false;
+                    }
                 }
 
                 else
                 {
-
+                    Console.WriteLine("Något blev fel. Välj i menyn");
                 }
             }
-            }
-        // TODO inte klar AddUser()
-            static void AddUser()
-            {
-              
-                Console.WriteLine("Hello from AddUser()");
-            }
+            Console.WriteLine("Hej då");
+            Thread.Sleep(3000);
+        }
 
-            static void LoggIn()
-            {
-                Console.WriteLine("Inloggning my G");
-                Console.Write("Namn: ");
-                string name = Console.ReadLine();
-                Console.Write("Lösenord: ");
-                string password = Console.ReadLine();
+        static void AddUser()
+        {
+            Console.WriteLine("Här kan du lägg till användare");
+            Console.Write("Skriv användarens namn som du vill lägga till: ");
+            string name = Console.ReadLine();
+            Console.Write($"Skriv lösenordet för {name}: ");
+            string password = Console.ReadLine();
+
+            string[] tempNamesList = new string[userNamesList.Length + 1];
+            string[] tempPasswordsList = new string[userPasswordsList.Length + 1];
 
             int i = 0;
-            while (i < userNames.Length)
+            while (i < userNamesList.Length)
             {
-                if (userNames[i] == name)
+                tempNamesList[i] = userNamesList[i];
+                i++;
+            }
+
+            tempNamesList[tempNamesList.Length - 1] = name;
+
+            userNamesList = tempNamesList;
+
+
+            int j = 0;
+            while (j < userPasswordsList.Length)
+            {
+                tempPasswordsList[j] = userPasswordsList[j];
+                j++;
+            }
+
+            tempPasswordsList[tempPasswordsList.Length - 1] = password;
+
+            userPasswordsList = tempPasswordsList;
+
+            foreach (var post in userNamesList)
+            {
+                Console.WriteLine(post);
+            }
+
+            foreach (var post in userPasswordsList)
+            {
+                Console.WriteLine(post);
+            }
+        }
+
+        static void ShowUsers()
+        {
+            int i = 0;
+            while (i < userNamesList.Length)
+            {
+                Console.WriteLine(userNamesList[i].ToUpper());
+                i++;
+            }
+        }
+
+        static void LoggIn()
+        {
+            Console.WriteLine("Inloggning");
+            Console.Write("Name: ");
+            string name = Console.ReadLine();
+            Console.Write("Lösenord: ");
+            string password = Console.ReadLine();
+
+            int i = 0;
+            while (i < userNamesList.Length)
+            {
+                if (userNamesList[i] == name)
                 {
-                    if (userPasswords[i] == password)
+                    if (userPasswordsList[i] == password)
                     {
-                        Console.WriteLine("Är du " + name + " elle, Välkommen brorsan");
+                        Console.WriteLine("Välkommen " + name);
                         break;
                     }
                     else
                     {
                         Console.WriteLine("Felaktigt lösenord");
                     }
-
                 }
                 i++;
-
-            }   
-
-            if(Array.IndexOf(userNames, name) == -1)
-            {
-             Console.WriteLine("Inget sådant användarnamn hittades i listan. För att lägga till en användare, välj i menyn.");
             }
-           
+
+            if (Array.IndexOf(userNamesList, name) == -1)
+            {
+                Console.WriteLine("Inget sådant namn finns i listan. För att lägga till en användare, välj i menyn");
+            }
+
             Menu();
-            }
-        // TODO Inte klar ChangePassword()
-            static void ChangePassword()
-            {
-                Console.WriteLine("Hello from ChangePassword");
-            }
+        }
 
-            static void ShowUsers()
-            {
-            int i = 0;
-            while(i < userNames.Length) 
-            {
-                Console.WriteLine(userNames[i].ToUpper());
-                i++;
-                
-            }
-
-                Console.WriteLine("Basically hello to ShowUsers,BAKA >w<");
-            }
-        
-            static void EndApplication()
-            {
-                Console.WriteLine("Hello from EndApplication");
-            }
-
-            static void Menu()
+        static void ChangePassword()
         {
-            Console.WriteLine(
-                    "\n" +
-                    "1. Logga in \n" +
-                    "2. Lägg till användare \n" +
-                    "3. Ändra lösenord \n" +
-                    "4. Visa användarlista \n" +
-                    "9. Visa menyn\n" +
-                    "0. Avsluta \n" +
-                    "\n" );
+            Console.WriteLine("Byt lösenordet");
+            Console.Write("Anvädarnam: ");
+            string name = Console.ReadLine();
+
+            int index = Array.IndexOf(userNamesList, name);
+
+            if (index == -1)
+            {
+                Console.WriteLine("Användaren finns inte");
+                return;
+            }
+        }
+
+        static void DeleteUser()
+        {
+            string[] tempNamesList = new string[userNamesList.Length - 1];
+            string[] tempPasswordsList = new string[userPasswordsList.Length - 1];
+
+            Console.WriteLine("Här kan du lägg till användare");
+            Console.Write("Skriv användarens namn som du vill ta bort: ");
+            string name = Console.ReadLine();
+
+            int hit = Array.IndexOf(userNamesList, name);
+
+            if (hit == -1)
+            {
+                Console.WriteLine("Namnet finns inte i listan.");
+                return;
+            }
+
+            int i = 0;
+            int j = 0;
+
+            while (i < userNamesList.Length)
+            {
+                if (hit == i)
+                {
+                    i++;
+                    continue;
+                }
+
+                tempNamesList[j] = userNamesList[i];
+
+                i++;
+                j++;
+            }
+            userNamesList = tempNamesList;
+
+
+            i = 0;
+            j = 0;
+
+            while (i < userPasswordsList.Length)
+            {
+                if (hit == i)
+                {
+                    i++;
+                    continue;
+                }
+                tempPasswordsList[j] = userPasswordsList[i];
+                i++;
+                j++;
+            }
+            userPasswordsList = tempPasswordsList;
+        }
+
+        static void Menu()
+        {
+            Console.WriteLine("" +
+                    "\n\n* * * * * * * * * * * \n" +
+                    "1. Logga in\r\n" +
+                    "2. Lägg till användare\r\n" +
+                    "3. Ändra lösenord\r\n" +
+                    "4. Vissa användar Lista\r\n" +
+                    "5. Ta bort en användare \r\n" +
+                    "9. Visa menyn\r\n" +
+                    "0. Avsluta\r\n" +
+                    "* * * * * * * * * * * \n\n");
         }
     }
-    
 }
