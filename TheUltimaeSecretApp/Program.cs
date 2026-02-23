@@ -1,13 +1,9 @@
-﻿using System.Net.Security;
-
-using System;
-
-namespace SecretAppla
+﻿namespace TheUltimaeSecretApp
 {
     internal class Program
     {
-        static string[] userNamesList = { "Pelle", "Stina", "Ali" };
-        static string[] userPasswordsList = { "1234", "12345", "123456" };
+        static string[] userNamesList = { "Pelle", "Stina", "Ali", "Vanessa" };
+        static string[] userPasswordsList = { "1234", "12345", "123456", "67" };
 
         static void Main(string[] args)
         {
@@ -149,7 +145,7 @@ namespace SecretAppla
 
             if (Array.IndexOf(userNamesList, name) == -1)
             {
-                Console.WriteLine("Inget sådant namn finns i listan. För att lägga till en användare, välj i menyn");
+                Console.WriteLine("Inget sådant namn finns i listan. För att lägga till en användare, välj i menyn, tryck på nummer 9 för att se menyn.");
             }
 
             Menu();
@@ -165,7 +161,7 @@ namespace SecretAppla
 
             if (index == -1)
             {
-                Console.WriteLine("Användaren finns inte");
+                Console.WriteLine("Användaren finns inte, BAKA!");
                 return;
             }
         }
@@ -175,7 +171,7 @@ namespace SecretAppla
             string[] tempNamesList = new string[userNamesList.Length - 1];
             string[] tempPasswordsList = new string[userPasswordsList.Length - 1];
 
-            Console.WriteLine("Här kan du lägg till användare");
+            Console.WriteLine("Här kan du lägga till en användare");
             Console.Write("Skriv användarens namn som du vill ta bort: ");
             string name = Console.ReadLine();
 
@@ -226,15 +222,15 @@ namespace SecretAppla
         static void Menu()
         {
             Console.WriteLine("" +
-                    "\n\n* * * * * * * * * * * \n" +
+                    "\n\n------------------------ \n" +
                     "1. Logga in\r\n" +
                     "2. Lägg till användare\r\n" +
                     "3. Ändra lösenord\r\n" +
-                    "4. Vissa användar Lista\r\n" +
+                    "4. Vissa användarlista\r\n" +
                     "5. Ta bort en användare \r\n" +
                     "9. Visa menyn\r\n" +
                     "0. Avsluta\r\n" +
-                    "* * * * * * * * * * * \n\n");
+                    "------------------------ \n\n");
         }
     }
 }
